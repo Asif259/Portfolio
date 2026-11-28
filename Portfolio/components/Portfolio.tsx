@@ -16,8 +16,9 @@ export default function Portfolio({ initialProjects }: PortfolioProps) {
       ? initialProjects
       : fallbackProjects;
 
-  // Identify BariVara as the flagship lead project (id 8 or fallback to first)
-  const leadProject = projects.find((p) => p.id === 8) || projects[0];
+  // Featured project is chosen in Sanity Studio (isFeatured); falls back to the first project
+  const leadProject = projects.find((p) => p.isFeatured) || projects[0];
+  const leadDiscipline = leadProject.category.replace(" Development", "");
 
   // Selected work items (take 6 distinct projects)
   const workProjects = projects.filter((p) => p.id !== leadProject.id).slice(0, 6);
@@ -145,7 +146,7 @@ export default function Portfolio({ initialProjects }: PortfolioProps) {
             // Featured Product
           </div>
           <div className="font-utility text-xs md:text-sm font-medium tracking-[0.1em] text-[#949494] uppercase font-mono">
-            FLAGSHIP FULL-STACK PLATFORM // 2024–2026
+            FEATURED {leadDiscipline} PROJECT // {leadProject.date}
           </div>
         </div>
 
@@ -153,10 +154,10 @@ export default function Portfolio({ initialProjects }: PortfolioProps) {
         <div className="text-center select-none mb-12">
           <h2 className="font-display font-medium text-[clamp(44px,12.5cqw,170px)] leading-[0.85] tracking-[-0.04em] text-white m-0">
             <span className="block">
-              BARIVARA <span className="text-[clamp(16px,2.8cqw,34px)] align-super ml-2 text-[#B8B8B8] font-normal">[01]</span>
+              {leadProject.name.toUpperCase()} <span className="text-[clamp(16px,2.8cqw,34px)] align-super ml-2 text-[#B8B8B8] font-normal">[01]</span>
             </span>
             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-white via-[#E0E0E0] to-[#888888]">
-              PLATFORM
+              {leadDiscipline.toUpperCase()}
             </span>
           </h2>
         </div>
@@ -171,7 +172,7 @@ export default function Portfolio({ initialProjects }: PortfolioProps) {
           aria-hidden="true"
         >
           <span className="font-utility text-[11px] tracking-[0.18em] text-[#949494] uppercase font-mono">
-            01 / ARCHITECTURE FOR RENTAL COMMERCE &amp; MULTI-TENANT HOUSING
+            01 / {leadDiscipline} // {leadProject.role}
           </span>
         </div>
 
@@ -223,10 +224,10 @@ export default function Portfolio({ initialProjects }: PortfolioProps) {
         {/* Featured Info & CTA */}
         <div className="relative mt-[340px] md:mt-[350px] text-center flex flex-col items-center gap-4 z-10">
           <div className="font-utility text-lg md:text-xl font-medium text-white tracking-[0.02em]">
-            {leadProject.name} — Full-Stack Housing &amp; Rental Ecosystem
+            {leadProject.name}
           </div>
           <div className="font-utility text-xs md:text-sm text-[#949494] tracking-[0.05em]">
-            Next.js 14 / TypeScript / NestJS / PostgreSQL / Prisma / Tailwind CSS
+            {leadProject.technologies.slice(0, 6).join(" / ")}
           </div>
           <div className="pt-2 flex items-center gap-3">
             <button

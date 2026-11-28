@@ -161,6 +161,13 @@ export const project = defineType({
       initialValue: true,
     }),
     defineField({
+      name: 'isFeatured',
+      title: 'Is Featured',
+      type: 'boolean',
+      description: 'Show this project as the featured spotlight on the homepage (if several are ticked, the one with the lowest Display Order wins)',
+      initialValue: false,
+    }),
+    defineField({
       name: 'coverImage',
       title: 'Cover Image',
       type: 'image',

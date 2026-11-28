@@ -33,6 +33,7 @@ export interface PortfolioProject {
   date: string;
   client?: string;
   role: string;
+  isFeatured?: boolean;
 }
 
 import { project1 } from "./projects/project1";

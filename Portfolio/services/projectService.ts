@@ -31,6 +31,7 @@ export interface SanityProjectDocument {
   category: 'Frontend Development' | 'Backend Development' | 'Full Stack Development'
   displayOrder?: number
   isPublished?: boolean
+  isFeatured?: boolean
   coverImage?: SanityImageField | string
   images?: Array<SanityImageField | string>
   description: string
@@ -120,6 +121,7 @@ export function normalizeSanityProject(doc: SanityProjectDocument): PortfolioPro
     date: doc.date || new Date().toISOString().split('T')[0],
     client: doc.client,
     role: doc.role || 'Developer',
+    isFeatured: doc.isFeatured === true,
   }
 }
 

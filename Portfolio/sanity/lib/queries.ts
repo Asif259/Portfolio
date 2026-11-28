@@ -9,6 +9,7 @@ export const PROJECTS_QUERY = groq`
     category,
     displayOrder,
     isPublished,
+    isFeatured,
     coverImage {
       asset->{
         _id,

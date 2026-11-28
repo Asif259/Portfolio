@@ -164,6 +164,20 @@ export async function getPublishedProjects(): Promise<PortfolioProject[]> {
 }
 
 /**
+ * Trim a project to the fields the home page uses. Keeps the RSC payload small
+ * (full docs carry long text, all features and every image).
+ */
+export function toHomeProject(p: PortfolioProject): PortfolioProject {
+  return {
+    ...p,
+    images: [],
+    features: [],
+    longDescription: '',
+    challenges: p.challenges.slice(0, 1),
+  }
+}
+
+/**
  * Fetch a single project by numeric legacy ID.
  */
 export async function getProjectById(id: number): Promise<PortfolioProject | undefined> {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import SmoothScroll from "@/components/SmoothScroll";
 
 export const metadata: Metadata = {
   title: "Ashraful Asif | Full-Stack Developer & Software Engineer",
@@ -19,43 +19,15 @@ export const metadata: Metadata = {
   ],
 };
 
-const monaSemi = localFont({
-  src: [
-    {
-      path: "../public/fonts/MonaSansSemiCondensed-ExtraLight.woff2",
-      weight: "250",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/MonaSansSemiCondensed-Regular.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/MonaSansSemiCondensed-Medium.woff2",
-      weight: "500",
-      style: "normal",
-    },
-  ],
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
 });
 
-const mona = localFont({
-  src: [
-    {
-      path: "../public/fonts/MonaSans-Regular.woff2",
-      weight: "400",
-      style: "normal",
-    },
-  ],
-  variable: "--font-body",
-  display: "swap",
-});
-
-const inter = Inter({
+const hanken = Hanken_Grotesk({
   subsets: ["latin"],
-  variable: "--font-utility",
+  variable: "--font-body",
   display: "swap",
 });
 
@@ -73,16 +45,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${monaSemi.variable} ${mona.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${bricolage.variable} ${hanken.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <link rel="shortcut icon" type="image/x-icon" href="/img/asif.jpg" />
-        <link rel="preload" as="image" href="/hero.webp" type="image/webp" fetchPriority="high" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="preload" as="image" type="image/webp" imageSrcSet="/hero-800.webp 800w, /hero-1600.webp 1600w, /hero.webp 2752w" imageSizes="100vw" fetchPriority="high" />
         <link rel="preconnect" href="https://cdn.sanity.io" />
       </head>
-      <body className="bg-black text-white antialiased selection:bg-[#FF630F] selection:text-black">
+      <body className="bg-black text-white antialiased selection:bg-[#E3A832] selection:text-black">
+        <SmoothScroll />
         {children}
       </body>
     </html>

@@ -1,4 +1,5 @@
 "use client";
+import ScrollReveal from "./ScrollReveal";
 
 import { useState } from "react";
 
@@ -58,26 +59,22 @@ export default function Skills() {
   };
 
   return (
-    <section className="cq-container relative bg-black text-white border-t border-[#222222] py-20 lg:py-28" id="skill">
-      <div className="container mx-auto px-[3%] max-w-7xl flex flex-col justify-between min-h-[680px]">
+    <section className="relative bg-black text-white border-t border-[#252320] px-[4%] py-20 lg:py-28" id="skill" aria-labelledby="skills-title">
+      <div className="flex flex-col"><ScrollReveal>
         
         {/* Capabilities Top Header */}
-        <div className="flex flex-col md:flex-row items-start md:items-start justify-between gap-6 mb-16 md:mb-20">
-          <h2 className="font-display font-medium text-[clamp(32px,6.5cqw,88px)] leading-[1.0] tracking-[-0.045em] m-0">
-            <span className="block text-white">THOUGHTFUL SYSTEMS.</span>
-            <span className="block text-[#FF630F]">DISTINCTIVE OUTCOMES.</span>
+        <div className="flex flex-col md:flex-row items-start md:items-start justify-between gap-6 mb-12">
+          <h2 id="skills-title" className="font-display font-medium text-[clamp(30px,4vw,56px)] leading-[1.02] tracking-[-0.03em] text-white text-balance m-0">
+            Thoughtful systems, distinctive outcomes.
           </h2>
-          <div className="font-utility text-sm md:text-base font-medium tracking-[0.08em] text-[#949494] uppercase font-mono shrink-0">
-            // CAPABILITIES &amp; STACK.
-          </div>
         </div>
 
         {/* Capabilities Accordion Table */}
-        <div className="flex flex-col border-t border-[#222222]">
+        <div className="flex flex-col border-t border-[#252320]">
           {capabilitiesData.map((cap) => {
             const isExpanded = expandedId === cap.id;
             return (
-              <div key={cap.id} className="border-b border-[#222222]">
+              <div key={cap.id} className="border-b border-[#252320]">
                 {/* Row Trigger Button */}
                 <button
                   onClick={() => toggleAccordion(cap.id)}
@@ -86,26 +83,26 @@ export default function Skills() {
                   aria-controls={`capability-panel-${cap.id}`}
                 >
                   {/* Number Index */}
-                  <span className="font-utility text-sm md:text-base text-[#949494] font-mono group-hover:text-[#FF630F] transition-colors">
+                  <span className="font-utility text-sm md:text-base text-[#9C9689] font-mono group-hover:text-[#E3A832] transition-colors">
                     {cap.id}
                   </span>
 
                   {/* Title */}
-                  <span className="font-display text-lg md:text-2xl font-medium text-white tracking-[-0.02em] group-hover:text-[#FF630F] transition-colors">
+                  <span className="font-display text-lg md:text-2xl font-medium text-white tracking-[-0.02em] group-hover:text-[#E3A832] transition-colors">
                     {cap.title}
                   </span>
 
                   {/* Scope summary (Desktop) */}
-                  <span className="hidden md:block font-utility text-sm text-[#AAAAAA] truncate pr-4">
+                  <span className="hidden md:block font-utility text-sm text-[#A8A295] truncate pr-4">
                     {cap.scope}
                   </span>
 
                   {/* Explore Pill Button */}
                   <span
-                    className={`justify-self-end inline-flex items-center justify-center px-4 py-2 rounded-full border text-xs md:text-sm font-utility font-medium transition-all duration-200 select-none ${
+                    className={`justify-self-end inline-flex items-center justify-center px-4 py-2 rounded-[2px] border text-xs md:text-sm font-utility font-medium transition-all duration-200 select-none ${
                       isExpanded
-                        ? "bg-[#FF630F] border-[#FF630F] text-black"
-                        : "bg-transparent border-[#FF630F] text-[#FF630F] group-hover:bg-[#FF630F] group-hover:text-black"
+                        ? "bg-[#E3A832] border-[#E3A832] text-black"
+                        : "bg-transparent border-[#E3A832] text-[#E3A832] group-hover:bg-[#E3A832] group-hover:text-black"
                     }`}
                   >
                     {isExpanded ? "Close −" : "Explore +"}
@@ -118,10 +115,10 @@ export default function Skills() {
                     id={`capability-panel-${cap.id}`}
                     className="pb-8 pl-0 md:pl-16 max-w-4xl space-y-4 animate-fadeIn"
                   >
-                    <p className="font-body text-base md:text-lg leading-[1.55] text-[#B8B8B8]">
+                    <p className="font-body text-base md:text-lg leading-[1.55] text-[#B9B3A6]">
                       {cap.description}
                     </p>
-                    <p className="font-utility text-xs md:text-sm text-[#949494]">
+                    <p className="font-utility text-xs md:text-sm text-[#9C9689]">
                       <strong className="text-white font-medium">Deliverables &amp; Focus:</strong>{" "}
                       {cap.deliverables}
                     </p>
@@ -129,7 +126,7 @@ export default function Skills() {
                       {cap.techTags.map((tech) => (
                         <span
                           key={tech}
-                          className="px-3 py-1 rounded bg-[#161616] border border-[#333333] font-mono text-xs text-[#E0E0E0]"
+                          className="px-3 py-1 rounded-[2px] bg-[#171512] border border-[#2B2824] font-mono text-xs text-[#E0E0E0]"
                         >
                           {tech}
                         </span>
@@ -142,13 +139,7 @@ export default function Skills() {
           })}
         </div>
 
-        {/* Footer Footnotes */}
-        <div className="mt-14 pt-6 border-t border-[#222222] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-utility text-xs md:text-sm text-[#949494]">
-          <span>From focused components to full-stack platform architectures.</span>
-          <span className="font-mono text-[#949494]">Independent engineer / Systems approach</span>
-        </div>
-
-      </div>
+      </ScrollReveal></div>
     </section>
   );
 }

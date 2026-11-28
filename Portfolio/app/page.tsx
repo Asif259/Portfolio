@@ -7,18 +7,18 @@ import Skills from "@/components/Skills";
 import Qualification from "@/components/Qualification";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import { getPublishedProjects } from "@/services/projectService";
+import { getPublishedProjects, toHomeProject } from "@/services/projectService";
 
 export const revalidate = 60;
 
 export default async function Home() {
-  const projects = await getPublishedProjects();
+  const projects = (await getPublishedProjects()).map(toHomeProject);
 
   return (
     <main className="relative bg-black text-white min-h-screen">
       <CustomCursor />
       <Navbar />
-      <Hero />
+      <Hero projects={projects} />
       <About />
       <Portfolio initialProjects={projects} />
       <Skills />

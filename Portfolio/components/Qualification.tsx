@@ -1,6 +1,7 @@
 "use client";
 
 import { FaBriefcase, FaGraduationCap } from "react-icons/fa";
+import ScrollReveal from "./ScrollReveal";
 
 export default function Qualification() {
   const experiences = [
@@ -64,16 +65,13 @@ export default function Qualification() {
 
   return (
     <section
-      className="cq-container relative bg-black text-white border-t border-[#222222] py-20 lg:py-28 px-[3%]"
+      className="relative bg-black text-white border-t border-[#252320] py-20 lg:py-28 px-[4%]"
       id="qualification"
     >
-      <div className="container mx-auto max-w-7xl">
+      <div><ScrollReveal>
         {/* Section Header */}
         <div className="mb-14">
-          <div className="font-utility text-sm md:text-base font-medium tracking-[0.08em] text-[#949494] uppercase font-mono mb-4">
-            // Career &amp; Academic Timeline
-          </div>
-          <h2 className="font-display font-medium text-3xl md:text-5xl text-white tracking-[-0.03em] m-0">
+          <h2 className="font-display font-medium text-[clamp(30px,4vw,56px)] leading-[1.02] text-white tracking-[-0.03em] m-0">
             Experience &amp; Education
           </h2>
         </div>
@@ -82,8 +80,8 @@ export default function Qualification() {
           
           {/* Professional Experience (7 cols) */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="flex items-center gap-2.5 pb-3 border-b border-[#222222]">
-              <FaBriefcase className="w-3.5 h-3.5 text-[#FF630F]" />
+            <div className="flex items-center gap-2.5 pb-3 border-b border-[#252320]">
+              <FaBriefcase className="w-3.5 h-3.5 text-[#E3A832]" />
               <h3 className="font-display text-lg font-medium text-white tracking-tight m-0">
                 Professional Experience
               </h3>
@@ -93,12 +91,12 @@ export default function Qualification() {
               {experiences.map((exp, idx) => (
                 <div
                   key={idx}
-                  className="p-6 rounded-lg border border-[#222222] bg-[#0E0E12] hover:border-[#333333] transition-colors space-y-3"
+                  className="p-6 rounded-[2px] border border-[#2B2824] bg-[#171512] hover:border-[#2B2824] transition-colors space-y-3"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
                     <h4 className="font-display text-lg font-medium text-white m-0">
-                      {exp.role}{" "}
-                      <span className="text-[#FF630F] font-normal">@ {exp.organization}</span>
+                      {exp.role},{" "}
+                      <span className="text-[#E3A832] font-normal">{exp.organization}</span>
                     </h4>
                     <span className="font-utility text-xs text-[#888888] font-mono">
                       {exp.period}
@@ -109,9 +107,9 @@ export default function Qualification() {
                     {exp.responsibilities.map((resp, rIdx) => (
                       <li
                         key={rIdx}
-                        className="font-body text-xs sm:text-sm text-[#A0A1A6] flex items-start gap-2 leading-relaxed"
+                        className="font-body text-xs sm:text-sm text-[#A8A295] flex items-start gap-2 leading-relaxed"
                       >
-                        <span className="text-[#FF630F] mt-1 shrink-0 text-[10px]">■</span>
+                        <span className="text-[#E3A832] mt-1 shrink-0 text-[10px]">■</span>
                         <span>{resp}</span>
                       </li>
                     ))}
@@ -123,8 +121,8 @@ export default function Qualification() {
 
           {/* Academic Background (5 cols) */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="flex items-center gap-2.5 pb-3 border-b border-[#222222]">
-              <FaGraduationCap className="w-4 h-4 text-[#FF630F]" />
+            <div className="flex items-center gap-2.5 pb-3 border-b border-[#252320]">
+              <FaGraduationCap className="w-4 h-4 text-[#E3A832]" />
               <h3 className="font-display text-lg font-medium text-white tracking-tight m-0">
                 Academic Background
               </h3>
@@ -134,20 +132,20 @@ export default function Qualification() {
               {education.map((edu, idx) => (
                 <div
                   key={idx}
-                  className="p-6 rounded-lg border border-[#222222] bg-[#0E0E12] hover:border-[#333333] transition-colors space-y-2"
+                  className="p-6 rounded-[2px] border border-[#2B2824] bg-[#171512] hover:border-[#2B2824] transition-colors space-y-2"
                 >
                   <div className="flex flex-col gap-1">
                     <h4 className="font-display text-base font-medium text-white m-0">
                       {edu.degree}
                     </h4>
-                    <p className="font-utility text-xs text-[#FF630F]">
+                    <p className="font-utility text-xs text-[#E3A832]">
                       {edu.institution}
                     </p>
-                    <span className="font-utility text-[11px] text-[#949494] font-mono">
+                    <span className="font-utility text-[11px] text-[#9C9689] font-mono">
                       {edu.period}
                     </span>
                   </div>
-                  <p className="font-body text-xs text-[#949494] leading-relaxed pt-1">
+                  <p className="font-body text-xs text-[#9C9689] leading-relaxed pt-1">
                     {edu.details}
                   </p>
                 </div>
@@ -156,7 +154,7 @@ export default function Qualification() {
           </div>
 
         </div>
-      </div>
+      </ScrollReveal></div>
     </section>
   );
 }

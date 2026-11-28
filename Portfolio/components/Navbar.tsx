@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
 import { FaFileDownload } from "react-icons/fa";
+import { scrollToElement } from "@/lib/scroll";
 
 export default function Navbar({ solid = false }: { solid?: boolean }) {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -33,8 +34,19 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
       if (current) setActiveSection(current);
     };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        handleScroll();
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
 
   const handleSmoothScroll = (
@@ -47,10 +59,7 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
     e.preventDefault();
     const element = document.getElementById(targetId);
     if (element) {
-      const offset = 80;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - offset;
-      window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+      scrollToElement(element);
     }
     setIsMobileMenuOpen(false);
   };
@@ -69,7 +78,7 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-black/90 backdrop-blur-md border-b border-[#222222] py-3.5 translate-y-0 opacity-100 pointer-events-auto"
+          ? "bg-black/90 backdrop-blur-md border-b border-[#252320] py-3.5 translate-y-0 opacity-100 pointer-events-auto"
           : "opacity-0 -translate-y-4 pointer-events-none py-5"
       }`}
     >
@@ -80,8 +89,8 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
             href="/"
             className="group flex items-center gap-2.5 text-base md:text-lg font-bold tracking-tight text-[#F3F1EB] transition-colors"
           >
-            <span className="w-2.5 h-2.5 rounded-full bg-[#FF630F] group-hover:scale-125 transition-transform" />
-            <span className="font-mono text-xs text-[#A0A1A6] font-normal uppercase tracking-wider">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#E3A832] group-hover:scale-125 transition-transform" />
+            <span className="font-mono text-xs text-[#A8A295] font-normal uppercase tracking-wider">
               dev /
             </span>
             <span className="font-bold">Ashraful Asif</span>
@@ -89,7 +98,7 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
 
           {/* Mobile Menu Toggle Button */}
           <button
-            className="lg:hidden p-2 text-[#A0A1A6] hover:text-[#F3F1EB] transition-colors rounded-lg border border-transparent hover:border-[#1E2028]"
+            className="lg:hidden p-2 text-[#A8A295] hover:text-[#F3F1EB] transition-colors rounded-[2px] border border-transparent hover:border-[#2B2824]"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle navigation menu"
             aria-expanded={isMobileMenuOpen}
@@ -110,33 +119,33 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
                 onClick={(e) => handleSmoothScroll(e, link.id)}
                 className={`px-3.5 py-1.5 text-sm font-medium rounded-md transition-all duration-200 relative ${
                   activeSection === link.id
-                    ? "text-[#F3F1EB] bg-[#14161D]"
-                    : "text-[#A0A1A6] hover:text-[#F3F1EB] hover:bg-[#14161D]/50"
+                    ? "text-[#F3F1EB] bg-[#171512]"
+                    : "text-[#A8A295] hover:text-[#F3F1EB] hover:bg-[#171512]/50"
                 }`}
               >
                 {link.label}
                 {activeSection === link.id && (
-                  <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#FF630F] rounded-full" />
+                  <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#E3A832] rounded-full" />
                 )}
               </a>
             ))}
 
-            <div className="h-4 w-px bg-[#1E2028] mx-2" />
+            <div className="h-4 w-px bg-[#2B2824] mx-2" />
 
             <a
               href="/my_cv.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 text-xs font-mono font-medium rounded-lg border border-[#1E2028] bg-[#14161D] text-[#F3F1EB] hover:border-[#FF630F]/40 hover:text-[#FF630F] transition-all flex items-center gap-1.5"
+              className="px-4 py-2 text-xs font-mono font-medium rounded-[2px] border border-[#2B2824] bg-[#171512] text-[#F3F1EB] hover:border-[#E3A832]/40 hover:text-[#E3A832] transition-all flex items-center gap-1.5"
             >
-              <FaFileDownload className="w-3 h-3 text-[#FF630F]" />
+              <FaFileDownload className="w-3 h-3 text-[#E3A832]" />
               CV.pdf
             </a>
 
             <a
               href="#contact"
               onClick={(e) => handleSmoothScroll(e, "contact")}
-              className="ml-2 px-4 py-2 text-xs font-semibold rounded-lg bg-[#FF630F] text-[#0B0C0F] hover:bg-[#FF7728] transition-all shadow-sm"
+              className="ml-2 px-4 py-2 text-xs font-semibold rounded-[2px] bg-[#E3A832] text-[#0C0B0A] hover:bg-[#EDB946] transition-all shadow-sm"
             >
               Let&apos;s Talk
             </a>
@@ -145,35 +154,35 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
 
         {/* Mobile Dropdown Menu */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden mt-3 p-4 rounded-xl bg-[#14161D] border border-[#1E2028] shadow-2xl space-y-1">
+          <div className="lg:hidden mt-3 p-4 rounded-[2px] bg-[#171512] border border-[#2B2824] shadow-2xl space-y-1">
             {navLinks.map((link) => (
               <a
                 key={link.id}
                 href={`/#${link.id}`}
                 onClick={(e) => handleSmoothScroll(e, link.id)}
-                className={`block px-3.5 py-2 text-sm font-medium rounded-lg transition-colors ${
+                className={`block px-3.5 py-2 text-sm font-medium rounded-[2px] transition-colors ${
                   activeSection === link.id
-                    ? "text-[#F3F1EB] bg-[#1A1D26]"
-                    : "text-[#A0A1A6] hover:text-[#F3F1EB]"
+                    ? "text-[#F3F1EB] bg-[#1F1C18]"
+                    : "text-[#A8A295] hover:text-[#F3F1EB]"
                 }`}
               >
                 {link.label}
               </a>
             ))}
-            <div className="pt-2 border-t border-[#1E2028] flex flex-col gap-2">
+            <div className="pt-2 border-t border-[#2B2824] flex flex-col gap-2">
               <a
                 href="/my_cv.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3.5 py-2 text-xs font-mono rounded-lg border border-[#1E2028] text-[#F3F1EB] flex items-center justify-center gap-2"
+                className="px-3.5 py-2 text-xs font-mono rounded-[2px] border border-[#2B2824] text-[#F3F1EB] flex items-center justify-center gap-2"
               >
-                <FaFileDownload className="w-3.5 h-3.5 text-[#FF630F]" />
+                <FaFileDownload className="w-3.5 h-3.5 text-[#E3A832]" />
                 Download CV
               </a>
               <a
                 href="#contact"
                 onClick={(e) => handleSmoothScroll(e, "contact")}
-                className="px-3.5 py-2 text-xs font-semibold text-center rounded-lg bg-[#FF630F] text-[#0B0C0F]"
+                className="px-3.5 py-2 text-xs font-semibold text-center rounded-[2px] bg-[#E3A832] text-[#0C0B0A]"
               >
                 Get In Touch
               </a>

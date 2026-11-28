@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { PortfolioProject, portfolioProjects as fallbackProjects } from "@/data/portfolio";
 import { FaExternalLinkAlt, FaGithub, FaTimes } from "react-icons/fa";
+import ScrollReveal from "./ScrollReveal";
 
 interface PortfolioProps {
   initialProjects?: PortfolioProject[];
@@ -22,90 +23,26 @@ export default function Portfolio({ initialProjects }: PortfolioProps) {
 
   // Selected work items (take 6 distinct projects)
   const workProjects = projects.filter((p) => p.id !== leadProject.id).slice(0, 6);
-
   // Selected Project for Modal Dialog
   const [activeModalProject, setActiveModalProject] = useState<PortfolioProject | null>(null);
 
-  // 3D Tilt for Lead Featured Card
-  const featuredRef = useRef<HTMLDivElement>(null);
-  const cardRef = useRef<HTMLDivElement>(null);
-
+  // Cursor hover state for the circled select frame
+  const frameRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    const featuredSec = featuredRef.current;
-    const card = cardRef.current;
+    const frame = frameRef.current;
     const cursor = document.getElementById("custom-cursor");
-
-    if (!featuredSec || !card) return;
-
-    let tiltRafId: number | null = null;
-    let secRect: DOMRect | null = null;
-
-    const updateRect = () => {
-      secRect = featuredSec.getBoundingClientRect();
-    };
-
-    const onPointerEnter = () => {
-      updateRect();
-    };
-
-    const onPointerMove = (e: PointerEvent) => {
-      if (
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-        window.matchMedia("(pointer: coarse)").matches
-      ) {
-        return;
-      }
-
-      if (!secRect) updateRect();
-      if (!secRect || secRect.width === 0 || secRect.height === 0) return;
-
-      const normX = (e.clientX - secRect.left) / secRect.width;
-      const normY = (e.clientY - secRect.top) / secRect.height;
-
-      const rotX = (normY - 0.5) * -18;
-      const rotY = (normX - 0.5) * 22;
-
-      if (!tiltRafId) {
-        tiltRafId = requestAnimationFrame(() => {
-          tiltRafId = null;
-          card.style.transform = `translateX(-50%) scale(1.02) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
-        });
-      }
-    };
-
-    const onPointerLeave = () => {
-      if (tiltRafId) {
-        cancelAnimationFrame(tiltRafId);
-        tiltRafId = null;
-      }
-      secRect = null;
-      card.style.transform = "translateX(-50%) scale(1.02) rotateX(0deg) rotateY(0deg)";
-      if (cursor) cursor.classList.remove("is-card-hover");
-    };
-
-    const onCardEnter = () => {
-      if (cursor) cursor.classList.add("is-card-hover");
-    };
-
-    const onCardLeave = () => {
-      if (cursor) cursor.classList.remove("is-card-hover");
-    };
-
-    featuredSec.addEventListener("pointerenter", onPointerEnter, { passive: true });
-    featuredSec.addEventListener("pointermove", onPointerMove, { passive: true });
-    featuredSec.addEventListener("pointerleave", onPointerLeave, { passive: true });
-    card.addEventListener("pointerenter", onCardEnter, { passive: true });
-    card.addEventListener("pointerleave", onCardLeave, { passive: true });
-
+    if (!frame || !cursor) return;
+    const on = () => cursor.classList.add("is-card-hover");
+    const off = () => cursor.classList.remove("is-card-hover");
+    frame.addEventListener("pointerenter", on, { passive: true });
+    frame.addEventListener("pointerleave", off, { passive: true });
     return () => {
-      if (tiltRafId) cancelAnimationFrame(tiltRafId);
-      featuredSec.removeEventListener("pointerenter", onPointerEnter);
-      featuredSec.removeEventListener("pointermove", onPointerMove);
-      featuredSec.removeEventListener("pointerleave", onPointerLeave);
-      card.removeEventListener("pointerenter", onCardEnter);
-      card.removeEventListener("pointerleave", onCardLeave);
+      frame.removeEventListener("pointerenter", on);
+      frame.removeEventListener("pointerleave", off);
+      off();
     };
   }, []);
+
 
   // Modal keydown close listener
   useEffect(() => {
@@ -130,239 +67,138 @@ export default function Portfolio({ initialProjects }: PortfolioProps) {
 
   return (
     <div id="portfolio" className="relative w-full bg-black text-white">
-      {/* ==========================================================================
-           SECTION 6: FEATURED PROJECT SPOTLIGHT (BariVara)
-           ========================================================================== */}
+      {/* Featured: the frame circled in grease pencil (chosen in Sanity Studio) */}
       <section
-        ref={featuredRef}
         id="featured"
-        className="cq-container relative bg-black border-t border-[#222222] min-h-[940px] pt-12 pb-24 px-[3%] overflow-hidden"
-        style={{ perspective: "850px" }}
-        aria-labelledby="featured-kicker"
-      >
-        {/* Header Bar */}
-        <div className="flex items-center justify-between mb-16 md:mb-20">
-          <div id="featured-kicker" className="font-utility text-sm md:text-base font-medium text-[#949494]">
-            // Featured Product
-          </div>
-          <div className="font-utility text-xs md:text-sm font-medium tracking-[0.1em] text-[#949494] uppercase font-mono">
-            FEATURED {leadDiscipline} PROJECT // {leadProject.date}
-          </div>
+        className="relative border-t border-[#2B2824] px-[4%] pt-20 pb-24"
+        aria-labelledby="featured-title"
+      ><ScrollReveal>
+        <div className="sprocket mb-14" aria-hidden="true">
+          <span>ROLL 01</span>
+          <span>{leadDiscipline.toUpperCase()}</span>
+          <span>{leadProject.date}</span>
         </div>
 
-        {/* Huge Centered Title */}
-        <div className="text-center select-none mb-12">
-          <h2 className="font-display font-medium text-[clamp(44px,12.5cqw,170px)] leading-[0.85] tracking-[-0.04em] text-white m-0">
-            <span className="block">
-              {leadProject.name.toUpperCase()} <span className="text-[clamp(16px,2.8cqw,34px)] align-super ml-2 text-[#B8B8B8] font-normal">[01]</span>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16 items-center">
+          <button
+            ref={frameRef}
+            type="button"
+            onClick={() => setActiveModalProject(leadProject)}
+            className="frame group relative lg:col-span-7 block w-full text-left cursor-pointer"
+            aria-label={`View ${leadProject.name} case study`}
+          >
+            <div className="relative aspect-[3/2] w-full overflow-hidden border border-[#2B2824] bg-[#171512]">
+              <Image
+                src={leadProject.coverImage}
+                alt={leadProject.name}
+                fill
+                className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                sizes="(max-width: 1024px) 92vw, 56vw"
+              />
+            </div>
+            <span className="frame-edge" aria-hidden="true">
+              <span>▸ 01</span>
+              <span>01A</span>
             </span>
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-white via-[#E0E0E0] to-[#888888]">
-              {leadDiscipline.toUpperCase()}
-            </span>
-          </h2>
-        </div>
-
-        {/* Fine Technical Grid Band Behind Card */}
-        <div
-          className="absolute top-[590px] left-0 right-0 h-[88px] border-t border-b border-[#2A2A2A] pointer-events-none z-[1] flex items-end px-[3%] pb-2"
-          style={{
-            backgroundImage:
-              "repeating-linear-gradient(to right, #222222 0, #222222 1px, transparent 1px, transparent 6.25%)",
-          }}
-          aria-hidden="true"
-        >
-          <span className="font-utility text-[11px] tracking-[0.18em] text-[#949494] uppercase font-mono">
-            01 / {leadDiscipline} // {leadProject.role}
-          </span>
-        </div>
-
-        {/* 3D Perspective Card (Center) */}
-        <div
-          ref={cardRef}
-          onClick={() => setActiveModalProject(leadProject)}
-          className="absolute top-[390px] md:top-[380px] left-1/2 w-[310px] sm:w-[350px] md:w-[420px] aspect-[4/3] z-10 cursor-pointer transition-transform duration-200 ease-out"
-          style={{
-            transform: "translateX(-50%) scale(1.02)",
-            transformStyle: "preserve-3d",
-          }}
-          role="button"
-          tabIndex={0}
-          aria-label={`View ${leadProject.name} case study`}
-        >
-          <div className="relative w-full h-full rounded-lg overflow-hidden border border-[#333333] bg-[#0E0E12] shadow-[0_30px_60px_rgba(0,0,0,0.85)] group">
-            <Image
-              src={leadProject.coverImage}
-              alt={leadProject.name}
-              fill
-              priority
-              className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-              sizes="(max-width: 768px) 350px, 420px"
-            />
-            {/* Dark gradient sheen */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
-
-            {/* Center Circular Arrow Icon */}
-            <div
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/75 border border-white/40 flex items-center justify-center transition-all group-hover:bg-[#FF630F] group-hover:border-[#FF630F] group-hover:scale-110"
+            <svg
+              className="select-circle"
+              viewBox="0 0 200 100"
+              preserveAspectRatio="none"
               aria-hidden="true"
             >
-              <svg
-                className="w-5 h-5 stroke-white group-hover:stroke-black transition-colors"
-                viewBox="0 0 24 24"
-                fill="none"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
+              <path
+                pathLength={1}
+                d="M 12 54 C 6 16 62 5 106 7 C 154 9 197 20 195 54 C 193 90 142 97 98 95 C 50 93 8 88 5 58 C 3 38 20 20 42 13"
+              />
+            </svg>
+          </button>
+
+          <div className="lg:col-span-5">
+            <h2
+              id="featured-title"
+              className="font-display font-medium text-[clamp(34px,4.6vw,68px)] leading-[0.98] tracking-[-0.03em] text-white text-balance m-0"
+            >
+              {leadProject.name}
+            </h2>
+            <p className="mt-6 max-w-[56ch] font-body text-base md:text-lg leading-relaxed text-[#B9B3A6]">
+              {leadProject.description}
+            </p>
+            <p className="mt-6 font-mono text-xs tracking-[0.06em] text-[#E3A832]">
+              {leadProject.technologies.slice(0, 6).join(" / ")}
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <button onClick={() => setActiveModalProject(leadProject)} className="pill-btn text-sm">
+                Quick look
+              </button>
+              <Link href={`/projects/${leadProject.id}`} className="pill-btn-outline text-sm">
+                Open case study
+              </Link>
             </div>
           </div>
         </div>
+      </ScrollReveal></section>
 
-        {/* Featured Info & CTA */}
-        <div className="relative mt-[340px] md:mt-[350px] text-center flex flex-col items-center gap-4 z-10">
-          <div className="font-utility text-lg md:text-xl font-medium text-white tracking-[0.02em]">
-            {leadProject.name}
-          </div>
-          <div className="font-utility text-xs md:text-sm text-[#949494] tracking-[0.05em]">
-            {leadProject.technologies.slice(0, 6).join(" / ")}
-          </div>
-          <div className="pt-2 flex items-center gap-3">
-            <button
-              onClick={() => setActiveModalProject(leadProject)}
-              className="pill-btn text-sm"
-            >
-              View case study ↗
-            </button>
-            <Link
-              href={`/projects/${leadProject.id}`}
-              className="pill-btn-outline text-sm"
-            >
-              Full project details →
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ==========================================================================
-           SECTION 7: SELECTED WORK INDEX TABLE (#work)
-           ========================================================================== */}
+      {/* Contact sheet: the rest of the roll */}
       <section
         id="work"
-        className="cq-container relative min-h-[760px] py-20 px-[4%] border-t border-[#222222]"
-        style={{
-          background:
-            "linear-gradient(180deg, #000000 0%, #000000 48%, #1E120A 80%, #2A170B 100%)",
-        }}
-        aria-labelledby="work-kicker"
-      >
-        {/* Work Header */}
-        <div className="flex items-center justify-between mb-10">
-          <div id="work-kicker" className="font-utility text-sm md:text-base font-medium text-[#949494]">
-            // Selected Work
-          </div>
-          <div className="font-utility text-xs md:text-sm font-medium tracking-[0.08em] text-[#949494] uppercase font-mono">
-            {workProjects.length + 1} PRODUCTION-GRADE SYSTEMS / 2024–2026
-          </div>
+        className="relative border-t border-[#2B2824] px-[4%] py-20"
+        aria-labelledby="work-title"
+      ><ScrollReveal>
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-12">
+          <h2
+            id="work-title"
+            className="font-display font-medium text-[clamp(30px,4vw,56px)] leading-none tracking-[-0.03em] text-white m-0"
+          >
+            Selected work
+          </h2>
+          <p className="font-mono text-xs tracking-[0.08em] text-[#9C9689] m-0">
+            {workProjects.length + 1} projects, 2024–2026
+          </p>
         </div>
 
-        {/* Table Column Header */}
-        <div
-          className="hidden md:grid grid-cols-[48px_minmax(0,1.4fr)_minmax(0,1fr)_90px_48px] gap-4 py-3 px-4 font-utility text-xs font-semibold text-[#949494] uppercase tracking-[0.08em] border-b border-[#333333]"
-          aria-hidden="true"
-        >
-          <span>#</span>
-          <span>Project</span>
-          <span>Discipline / Stack</span>
-          <span>Year</span>
-          <span className="text-right">Action</span>
-        </div>
-
-        {/* Work Rows */}
-        <div className="flex flex-col">
-          {workProjects.map((proj, idx) => {
-            const indexStr = String(idx + 2).padStart(2, "0");
-            return (
-              <div
-                key={proj.id}
+        <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 list-none p-0 m-0">
+          {workProjects.map((proj, idx) => (
+            <li key={proj.id}>
+              <button
+                type="button"
                 onClick={() => setActiveModalProject(proj)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    setActiveModalProject(proj);
-                  }
-                }}
-                className="work-row group relative grid grid-cols-[36px_minmax(0,1fr)_40px] md:grid-cols-[48px_minmax(0,1.4fr)_minmax(0,1fr)_90px_48px] items-center gap-3 md:gap-4 py-5 md:py-6 px-3 md:px-4 min-h-[76px] bg-black/60 border-b border-white/10 hover:border-white/25 cursor-pointer transition-colors"
-                role="button"
-                tabIndex={0}
+                className="frame group relative block w-full text-left cursor-pointer"
+                aria-label={`View ${proj.name} case study`}
               >
-                {/* Difference wipe backdrop on hover */}
-                <div className="work-row-wipe" />
-
-                {/* Index */}
-                <span className="font-utility text-xs md:text-sm text-[#949494] z-[2] font-mono">
-                  {indexStr}
-                </span>
-
-                {/* Title */}
-                <div className="flex flex-col z-[2]">
-                  <span className="font-display text-lg md:text-2xl font-medium text-white tracking-[-0.02em] group-hover:text-[#FF630F] md:group-hover:text-white transition-colors">
-                    {proj.name}
-                  </span>
-                  <span className="md:hidden font-utility text-xs text-[#AAAAAA] mt-0.5">
-                    {proj.category}
-                  </span>
-                </div>
-
-                {/* Discipline / Stack (Desktop) */}
-                <span className="hidden md:block font-utility text-xs md:text-sm text-[#AAAAAA] z-[2] truncate">
-                  {proj.category}
-                </span>
-
-                {/* Year (Desktop) */}
-                <span className="hidden md:block font-utility text-xs md:text-sm text-[#949494] font-mono z-[2]">
-                  {proj.date || "2025"}
-                </span>
-
-                {/* Arrow */}
-                <span className="font-utility text-lg md:text-xl text-white text-right z-[2] group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[#FF630F] transition-all">
-                  ↗
-                </span>
-
-                {/* 180px Hover Preview Floating Thumbnail (Desktop only) */}
-                <div
-                  className="hidden lg:block absolute top-1/2 left-[58%] -translate-y-1/2 w-[180px] h-[130px] rounded-md overflow-hidden border border-[#444444] shadow-[0_20px_40px_rgba(0,0,0,0.8)] pointer-events-none z-20 opacity-0 blur-sm scale-95 group-hover:opacity-100 group-hover:blur-0 group-hover:scale-100 transition-all duration-300 ease-out bg-[#14161D]"
-                  aria-hidden="true"
-                >
+                <div className="relative aspect-[3/2] w-full overflow-hidden border border-[#2B2824] bg-[#171512]">
                   <Image
                     src={proj.coverImage}
-                    alt={proj.name}
+                    alt=""
                     fill
-                    className="object-cover object-top"
-                    sizes="180px"
+                    className="object-cover object-top grayscale contrast-[1.05] transition duration-500 ease-out group-hover:grayscale-0 group-hover:scale-[1.03]"
+                    sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 30vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 </div>
-              </div>
-            );
-          })}
-        </div>
+                <span className="frame-edge" aria-hidden="true">
+                  <span>▸ {String(idx + 2).padStart(2, "0")}</span>
+                  <span>{String(idx + 2).padStart(2, "0")}A</span>
+                </span>
+                <span className="mt-4 block font-display text-xl font-medium tracking-[-0.02em] text-white group-hover:text-[#E3A832] transition-colors">
+                  {proj.name}
+                </span>
+                <span className="mt-1 block font-utility text-sm text-[#A8A295]">
+                  {proj.category}, {proj.date || "2025"}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
 
-        {/* Bottom Work CTA Banner */}
-        <div className="mt-20 pt-10 border-t border-[#333333] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <h3 className="font-display font-medium text-[clamp(24px,4.5cqw,52px)] text-white tracking-[-0.04em] m-0">
-            HAVE A SYSTEM IN MIND?
-          </h3>
-          <a
-            href="#contact"
-            className="pill-btn shadow-lg"
-          >
-            Start a conversation ↗
+        <div className="mt-20 pt-10 border-t border-[#2B2824] flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <p className="font-display font-medium text-[clamp(22px,3vw,40px)] tracking-[-0.03em] text-white m-0">
+            Have a system in mind?
+          </p>
+          <a href="#contact" className="pill-btn">
+            Start a conversation
           </a>
         </div>
-      </section>
+      </ScrollReveal></section>
+
 
       {/* ==========================================================================
            MODAL DIALOG (Case Study) matching Portfolio-v2
@@ -376,17 +212,18 @@ export default function Portfolio({ initialProjects }: PortfolioProps) {
           onClick={() => setActiveModalProject(null)}
         >
           <div
-            className="relative w-full max-w-4xl max-h-[90vh] bg-[#101010] text-[#F3F1EB] border border-[#333333] rounded-lg overflow-y-auto shadow-[0_30px_80px_rgba(0,0,0,0.95)]"
+            data-lenis-prevent
+            className="relative w-full max-w-4xl max-h-[90vh] bg-[#171512] text-[#F3F1EB] border border-[#2B2824] rounded-[2px] overflow-y-auto shadow-[0_30px_80px_rgba(0,0,0,0.95)]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Sticky Header Bar */}
-            <div className="sticky top-0 bg-[#101010]/95 backdrop-blur-md border-b border-[#222222] px-6 py-4 flex items-center justify-between z-20">
-              <span className="font-utility text-xs tracking-[0.12em] uppercase text-[#949494] font-mono">
+            <div className="sticky top-0 bg-[#171512]/95 backdrop-blur-md border-b border-[#252320] px-6 py-4 flex items-center justify-between z-20">
+              <span className="font-utility text-xs tracking-[0.12em] uppercase text-[#9C9689] font-mono">
                 {activeModalProject.category} // CASE STUDY
               </span>
               <button
                 onClick={() => setActiveModalProject(null)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#444444] text-xs font-utility font-medium text-white hover:bg-[#FF630F] hover:border-[#FF630F] hover:text-black transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#444444] text-xs font-utility font-medium text-white hover:bg-[#E3A832] hover:border-[#E3A832] hover:text-black transition-colors"
                 aria-label="Close case study dialog"
               >
                 <FaTimes className="w-3 h-3" />
@@ -404,7 +241,7 @@ export default function Portfolio({ initialProjects }: PortfolioProps) {
                 >
                   {activeModalProject.name}
                 </h3>
-                <p className="font-body text-base sm:text-lg text-[#B8B8B8] leading-relaxed">
+                <p className="font-body text-base sm:text-lg text-[#B9B3A6] leading-relaxed">
                   {activeModalProject.description}
                 </p>
               </div>
@@ -423,19 +260,19 @@ export default function Portfolio({ initialProjects }: PortfolioProps) {
               {/* Metadata Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-4 border-t border-b border-[#282828] font-utility">
                 <div>
-                  <span className="text-[11px] uppercase tracking-wider text-[#949494] block">Type</span>
+                  <span className="text-[11px] uppercase tracking-wider text-[#9C9689] block">Type</span>
                   <span className="text-sm font-medium text-white">{activeModalProject.category}</span>
                 </div>
                 <div>
-                  <span className="text-[11px] uppercase tracking-wider text-[#949494] block">Year</span>
+                  <span className="text-[11px] uppercase tracking-wider text-[#9C9689] block">Year</span>
                   <span className="text-sm font-medium text-white font-mono">{activeModalProject.date || "2025"}</span>
                 </div>
                 <div>
-                  <span className="text-[11px] uppercase tracking-wider text-[#949494] block">Role</span>
+                  <span className="text-[11px] uppercase tracking-wider text-[#9C9689] block">Role</span>
                   <span className="text-sm font-medium text-white">Full-Stack Lead</span>
                 </div>
                 <div>
-                  <span className="text-[11px] uppercase tracking-wider text-[#949494] block">Verification</span>
+                  <span className="text-[11px] uppercase tracking-wider text-[#9C9689] block">Verification</span>
                   <span className="text-sm font-medium text-[#22C55E]">Production Tested</span>
                 </div>
               </div>
@@ -443,7 +280,7 @@ export default function Portfolio({ initialProjects }: PortfolioProps) {
               {/* Problem / Solution Narrative */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <h4 className="font-utility text-xs font-semibold uppercase tracking-wider text-[#949494]">
+                  <h4 className="font-utility text-xs font-semibold uppercase tracking-wider text-[#9C9689]">
                     The Challenge
                   </h4>
                   <p className="font-body text-sm sm:text-base text-[#D0D0D0] leading-relaxed">
@@ -457,7 +294,7 @@ export default function Portfolio({ initialProjects }: PortfolioProps) {
                 </div>
 
                 <div className="space-y-2">
-                  <h4 className="font-utility text-xs font-semibold uppercase tracking-wider text-[#949494]">
+                  <h4 className="font-utility text-xs font-semibold uppercase tracking-wider text-[#9C9689]">
                     The Approach &amp; Solution
                   </h4>
                   <p className="font-body text-sm sm:text-base text-[#D0D0D0] leading-relaxed">
@@ -469,14 +306,14 @@ export default function Portfolio({ initialProjects }: PortfolioProps) {
 
               {/* Technologies Applied */}
               <div className="space-y-2">
-                <h4 className="font-utility text-xs font-semibold uppercase tracking-wider text-[#949494]">
+                <h4 className="font-utility text-xs font-semibold uppercase tracking-wider text-[#9C9689]">
                   Technologies &amp; Deliverables
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {activeModalProject.technologies?.map((tech) => (
                     <span
                       key={tech}
-                      className="px-3 py-1 rounded bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-[#E0E0E0]"
+                      className="px-3 py-1 rounded bg-[#1C1C1C] border border-[#2B2824] font-mono text-xs text-[#E0E0E0]"
                     >
                       {tech}
                     </span>
@@ -485,7 +322,7 @@ export default function Portfolio({ initialProjects }: PortfolioProps) {
               </div>
 
               {/* Actions Footer */}
-              <div className="pt-4 flex flex-wrap items-center gap-3 border-t border-[#222222]">
+              <div className="pt-4 flex flex-wrap items-center gap-3 border-t border-[#252320]">
                 {activeModalProject.liveUrl && (
                   <a
                     href={activeModalProject.liveUrl}
@@ -513,7 +350,7 @@ export default function Portfolio({ initialProjects }: PortfolioProps) {
                 )}
                 <Link
                   href={`/projects/${activeModalProject.id}`}
-                  className="font-utility text-xs font-semibold uppercase tracking-wider text-[#949494] hover:text-[#FF630F] ml-auto transition-colors"
+                  className="font-utility text-xs font-semibold uppercase tracking-wider text-[#9C9689] hover:text-[#E3A832] ml-auto transition-colors"
                 >
                   View full case study page →
                 </Link>

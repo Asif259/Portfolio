@@ -4,7 +4,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
 import Image from "next/image";
 import { FaQuoteLeft, FaStar } from "react-icons/fa";
-import FadeIn from "./FadeIn";
+import ScrollReveal from "./ScrollReveal";
 
 import "swiper/css";
 import "swiper/css/pagination";
@@ -45,30 +45,18 @@ export default function Testimonials() {
     <div
       className="py-12 relative overflow-hidden"
       id="testimonial"
-      style={{ backgroundColor: "#121212" }}
+      style={{ backgroundColor: "#0C0B0A" }}
     >
-      {/* Grid */}
-      <div className="absolute inset-0 bg-grid-sm opacity-50 pointer-events-none" />
-
-      {/* Center glow */}
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-64 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse, rgba(20,184,166,0.06) 0%, transparent 70%)",
-          filter: "blur(30px)",
-        }}
-      />
 
       <div className="relative z-10 container mx-auto px-4 lg:px-20">
-        <FadeIn direction="up" delay={0.1}>
+        <ScrollReveal>
           <div className="section-header">
             <h1 className="section-header-bg">Review</h1>
             <h1 className="section-header-text">Clients Say</h1>
           </div>
-        </FadeIn>
+        </ScrollReveal>
 
-        <FadeIn direction="up" delay={0.2}>
+        <ScrollReveal>
           <div className="flex justify-center">
             <div className="w-full max-w-4xl">
               <Swiper
@@ -86,7 +74,7 @@ export default function Testimonials() {
                 {testimonials.map((testimonial, index) => (
                   <SwiperSlide key={index}>
                     <div
-                      className="text-center rounded-2xl p-8 md:p-12 my-5 border transition-all duration-300"
+                      className="text-center rounded-[2px] p-8 md:p-12 my-5 border transition-all duration-300"
                       style={{
                         backgroundColor: "#1E1E1E",
                         borderColor: "rgba(20,184,166,0.12)",
@@ -152,7 +140,7 @@ export default function Testimonials() {
               </Swiper>
             </div>
           </div>
-        </FadeIn>
+        </ScrollReveal>
       </div>
     </div>
   );

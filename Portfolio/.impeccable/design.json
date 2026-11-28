@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T00:00:00Z",
+  "title": "Design System: Asif Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "warm-black": { "role": "neutral", "displayName": "Warm Black", "canonical": "#0C0B0A", "tonalRamp": ["#0C0B0A","#14120F","#171512","#252320","#2B2824","#6B665C","#A8A295","#EDE8DD"] },
+      "frame-stock": { "role": "neutral", "displayName": "Frame Stock", "canonical": "#171512", "tonalRamp": ["#0C0B0A","#171512","#252320","#2B2824","#6B665C","#9C9689","#B9B3A6","#EDE8DD"] },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#EDE8DD", "tonalRamp": ["#2B2824","#6B665C","#9C9689","#A8A295","#B9B3A6","#D6D0C2","#EDE8DD","#F3F1EB"] },
+      "film-edge-amber": { "role": "primary", "displayName": "Film-Edge Amber", "canonical": "#E3A832", "tonalRamp": ["#5a3d17","#78501a","#9d6a17","#c78a1e","#E3A832","#e9b850","#eec870","#faefd0"] },
+      "grease-pencil-red": { "role": "secondary", "displayName": "Grease-Pencil Red", "canonical": "#E5412D", "tonalRamp": ["#4a1610","#6e2018","#932a1e","#b83525","#E5412D","#ea6252","#f08c80","#f8c9c3"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Name, section headlines, project titles. Bricolage Grotesque 500, tight tracking." },
+      "body": { "displayName": "Body", "purpose": "Reading text and UI labels. Hanken Grotesk." },
+      "edge-code": { "displayName": "Edge Code", "purpose": "Frame numbers, dates, tech lists. JetBrains Mono, amber." }
+    },
+    "shadows": [
+      { "name": "modal-drop", "value": "0 30px 80px rgba(0,0,0,0.95)", "purpose": "Case-study modal only." },
+      { "name": "hero-cta", "value": "0 10px 15px -3px rgba(0,0,0,0.4)", "purpose": "Soft black lift under the hero Let's talk button (shadow-lg shadow-black/40)." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "Hero letter entrance, select-circle draw, hero portrait." },
+      { "name": "ease-smooth", "value": "cubic-bezier(.22, 1, .36, 1)", "purpose": "Defined for row wipe; not used on the homepage." },
+      { "name": "button-transition", "value": "250ms ease", "purpose": "Background, color, transform on pill buttons." },
+      { "name": "select-draw", "value": "1100ms ease-out-expo, 400ms delay", "purpose": "Select circle stroke-dashoffset reveal." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button", "kind": "button", "refersTo": "button-primary",
+      "description": "Paper pill with 2px corners; turns amber on hover.",
+      "html": "<button class=\"ds-btn-primary\">Open case study</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;background:#EDE8DD;color:#0C0B0A;border:none;border-radius:2px;min-height:48px;padding:14px 22px;font:500 16px/1 'Hanken Grotesk',Inter,sans-serif;cursor:pointer;transition:background 250ms ease,transform 250ms ease}.ds-btn-primary:hover{background:#E3A832;transform:scale(1.04)}.ds-btn-primary:active{transform:scale(.98)}.ds-btn-primary:focus-visible{outline:2px solid #E3A832;outline-offset:3px}"
+    },
+    {
+      "name": "Outline Button", "kind": "button", "refersTo": "button-outline",
+      "description": "Transparent button with hairline border; amber on hover.",
+      "html": "<button class=\"ds-btn-outline\">Quick look</button>",
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;justify-content:center;background:transparent;color:#EDE8DD;border:1px solid #2B2824;border-radius:2px;min-height:48px;padding:14px 22px;font:500 16px/1 'Hanken Grotesk',Inter,sans-serif;cursor:pointer;transition:border-color 250ms ease,color 250ms ease,transform 250ms ease}.ds-btn-outline:hover{border-color:#E3A832;color:#E3A832;transform:scale(1.04)}.ds-btn-outline:focus-visible{outline:2px solid #E3A832;outline-offset:3px}"
+    },
+    {
+      "name": "Frame Card", "kind": "card", "refersTo": "frame-card",
+      "description": "Numbered project frame: hairline image, amber edge code, display caption.",
+      "html": "<div class=\"ds-frame\"><div class=\"ds-frame-img\"></div><div class=\"ds-frame-edge\"><span>02</span><span>02A</span></div><div class=\"ds-frame-title\">BariVara</div><div class=\"ds-frame-meta\">Web App, 2025</div></div>",
+      "css": ".ds-frame{width:280px;color:#EDE8DD}.ds-frame-img{aspect-ratio:3/2;background:#171512;border:1px solid #2B2824;filter:grayscale(1)}.ds-frame:hover .ds-frame-img{filter:none}.ds-frame-edge{display:flex;justify-content:space-between;margin-top:8px;font:400 11px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#E3A832}.ds-frame-title{margin-top:16px;font:500 20px 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}.ds-frame:hover .ds-frame-title{color:#E3A832}.ds-frame-meta{margin-top:4px;font:400 14px 'Hanken Grotesk',sans-serif;color:#A8A295}"
+    },
+    {
+      "name": "Sprocket Strip", "kind": "custom", "refersTo": "edge-strip",
+      "description": "Amber mono edge-code strip with dashed perforation line.",
+      "html": "<div class=\"ds-sprocket\"><span>ROLL 01</span><span>FULL-STACK</span><span>2025</span></div>",
+      "css": ".ds-sprocket{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid #2B2824;border-bottom:1px solid #2B2824;font:400 11px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#E3A832;background-image:repeating-linear-gradient(to right,#2B2824 0 6px,transparent 6px 22px);background-size:100% 1px;background-repeat:no-repeat;background-position:0 50%}.ds-sprocket>span{background:#0C0B0A;padding:0 10px}"
+    },
+    {
+      "name": "Tech Chip", "kind": "chip", "refersTo": "frame-card",
+      "description": "Mono technology tag on frame stock.",
+      "html": "<span class=\"ds-chip\">Next.js</span>",
+      "css": ".ds-chip{display:inline-block;padding:4px 12px;background:#171512;border:1px solid #2B2824;border-radius:2px;font:400 12px 'JetBrains Mono',monospace;color:#E0E0E0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Darkroom Proof Sheet",
+    "overview": "The site reads as a contact sheet pulled from a darkroom. Projects are numbered frames on a matte warm-black ground, and the one project chosen as featured in Sanity Studio is circled in red grease pencil. Evidence leads: real cover images carry the page, type and chrome stay quiet around them.",
+    "keyCharacteristics": [
+      "Warm black ground (#0C0B0A), frame-stock panels (#171512), paper-white text (#EDE8DD).",
+      "Amber is edge-code ink, not a fill color for large surfaces.",
+      "Numbered frames with a mono edge-code line beneath each image.",
+      "Hairline borders (1px #2B2824 or #252320) as the only structure.",
+      "Non-featured frames sit in grayscale and develop to color on hover."
+    ],
+    "rules": [
+      { "name": "The One Mark Rule", "body": "Grease-pencil red exists only as the select circle. It is never a button, link, error or accent fill.", "section": "colors" },
+      { "name": "The Edge-Ink Rule", "body": "Amber is printed ink on the film edge: small mono text, hairline strokes, and hover states.", "section": "colors" },
+      { "name": "The Edge-Code Rule", "body": "Mono type is for numbers, codes, dates and technology lists only.", "section": "typography" },
+      { "name": "The Tight Display Rule", "body": "Display type runs negative tracking and a line height at or below 1.02.", "section": "typography" },
+      { "name": "The No-Glow Rule", "body": "No colored glows, no amber halos, no gradients.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep every corner at 2px and every border at 1px hairline (#2B2824 or #252320).",
+      "Do number frames in order and print the number and its code in amber mono beneath the image.",
+      "Do use amber only as small ink and let paper and frame stock carry the surfaces.",
+      "Do keep non-featured imagery in grayscale at rest and develop it to color on hover."
+    ],
+    "donts": [
+      "Don't use grease-pencil red for anything but the select circle.",
+      "Don't add glows, colored shadows, or gradients.",
+      "Don't round corners past 2px, or use pill shapes, on new surfaces.",
+      "Don't set sentences in JetBrains Mono."
+    ]
+  }
+}

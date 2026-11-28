@@ -11,9 +11,9 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-black text-white border-t border-[#222222] py-12 px-[3%] overflow-hidden">
+    <footer className="relative bg-black text-white border-t border-[#252320] py-12 px-[3%] overflow-hidden">
       <div className="container mx-auto max-w-7xl">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-[#222222]">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-[#252320]">
 
           {/* Identity & Wordmark */}
           <div className="space-y-1">
@@ -21,7 +21,7 @@ export default function Footer() {
               href="/"
               className="inline-flex items-center gap-2 font-display text-lg font-medium tracking-tight text-white"
             >
-              <span className="w-2 h-2 rounded-full bg-[#FF630F]" />
+              <span className="w-2 h-2 rounded-full bg-[#E3A832]" />
               <span>Ashraful Asif</span>
             </Link>
             <p className="font-utility text-xs text-[#888888]">
@@ -54,7 +54,7 @@ export default function Footer() {
           {/* Back to Top */}
           <button
             onClick={scrollToTop}
-            className="font-utility text-xs font-semibold tracking-wider uppercase text-[#FF630F] hover:text-white transition-colors cursor-pointer"
+            className="font-utility text-xs font-semibold tracking-wider uppercase text-[#E3A832] hover:text-white transition-colors cursor-pointer"
           >
             Back to top ↑
           </button>
@@ -68,7 +68,7 @@ export default function Footer() {
               href="https://github.com/Asif259"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#FF630F] transition-colors"
+              className="hover:text-[#E3A832] transition-colors"
             >
               GitHub
             </a>
@@ -76,13 +76,13 @@ export default function Footer() {
               href="https://www.linkedin.com/in/ashraful-asif"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#FF630F] transition-colors"
+              className="hover:text-[#E3A832] transition-colors"
             >
               LinkedIn
             </a>
             <a
               href="mailto:asrafulmdasif@gmail.com"
-              className="hover:text-[#FF630F] transition-colors"
+              className="hover:text-[#E3A832] transition-colors"
             >
               Email
             </a>

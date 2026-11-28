@@ -1,18 +1,18 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { memo, useEffect, useRef } from "react";
 
 interface HeroWebGLCanvasProps {
   imageSrc?: string;
   containerId?: string;
 }
 
-export default function HeroWebGLCanvas({
+function HeroWebGLCanvas({
   imageSrc = "/hero.webp",
   containerId = "hero-section",
 }: HeroWebGLCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const staticRef = useRef<HTMLDivElement>(null);
+  const staticRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     let cleanupFn: (() => void) | null = null;
@@ -455,11 +455,18 @@ export default function HeroWebGLCanvas({
 
   return (
     <div className="hero-bg-wrapper" id="hero-bg-wrapper">
-      <div
+      {/* Responsive LCP portrait: the browser picks the right size instead of decoding 2752px on mobile */}
+      <img
         ref={staticRef}
         id="hero-portrait-static"
         className="hero-portrait-static"
-        style={{ backgroundImage: `url('${imageSrc}')` }}
+        src="/hero-1600.webp"
+        srcSet="/hero-800.webp 800w, /hero-1600.webp 1600w, /hero.webp 2752w"
+        sizes="100vw"
+        fetchPriority="high"
+        decoding="async"
+        alt=""
+        aria-hidden="true"
       />
       <canvas
         ref={canvasRef}
@@ -471,3 +478,5 @@ export default function HeroWebGLCanvas({
     </div>
   );
 }
+
+export default memo(HeroWebGLCanvas);
